@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help setup tools.capturador tools.extract_frames
+.PHONY: help setup tools.capturador tools.download_dataset tools.download_models tools.extract_frames
 
 VIDEO ?=
 INTERVAL ?= 100
@@ -12,6 +12,12 @@ setup: ## Install and sync project dependencies
 ##@ Tools
 tools.capturador: ## Launch the interactive video capturador
 	uv run python tools/capturador.py
+
+tools.download_dataset: ## Download and extract the Google Drive dataset
+	uv run python tools/download_dataset.py
+
+tools.download_models: ## Download and extract trained models from Google Drive
+	uv run python tools/download_models.py
 
 tools.extract_frames: ## Extract frames (VIDEO=path/to/video.mp4 [INTERVAL=100])
 	@if [ -z "$(strip $(VIDEO))" ]; then \

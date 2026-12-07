@@ -1,5 +1,3 @@
-# Ignore files throughout datasets; allow ZIP archives recursively.
+# Ignore all generated files in datasets.
 *
-!*/
 !/.gitignore
-!*.zip
